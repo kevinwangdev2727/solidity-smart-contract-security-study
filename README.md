@@ -69,3 +69,10 @@ If any answer is missing, it is still a hypothesis, not a confirmed vulnerabilit
 - Proof by local or fork reproduction, never by attacking live contracts.
 - A displayed status is not the underlying state. Verify the ledger, not the label.
 - Unknown is not safe. Unverified is not safe.
+
+## Contact
+- Email: kevinwangbus480@gmail.com
+- Facebook: https://www.facebook.com/profile.php?id=61595823099876
+- Instagram: https://www.instagram.com/kevin_wang480
+- Discord: fstplayer
+- Telegram: https://t.me/kevin_dont_ask_why
