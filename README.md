@@ -24,7 +24,7 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 
 - [x] Lesson 1 | Blockchain Basics
 - [x] Section 2 | Remix - Simple Storage
-- [ ] Section 3 | Storage Factory
+- [x] Section 3 | Storage Factory
 - [ ] Section 4 | Fund Me
 - [ ] Section 5 | AI Prompting
 - [ ] Section 6 | Foundry Simple Storage
