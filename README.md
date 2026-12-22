@@ -20,7 +20,7 @@ My goal is to learn blockchain, Solidity, and smart contracts from zero: to read
 
 ### Main material
 
-My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course"](https://www.youtube.com/watch?v=1GD6m39-rM). I cover the whole video in segments, about 3 hours of video per day, with no skipping chapters, even though parts are dated. Dated tool, UI, and network parts are patched in place from current sources and recorded in my notes.
+My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course"](https://www.youtube.com/watch?v=1GD6m39-rM). I cover the whole video in segments, with no skipping chapters, even though parts are dated. Dated tool, UI, and network parts are patched in place from current sources and recorded in my notes.
 
 ### Method
 
@@ -82,10 +82,15 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 
 ## Repository structure
 
+Local Foundry in WSL Ubuntu with Anvil (Ganache sunset, not used). Run forge build and forge test.
+
 ```text
-notes/      daily study notes, one file per day
-contracts/  Solidity code written during the course
-scripts/    deployment and interaction scripts
+src/        contracts
+test/       tests
+script/     deploy scripts
+notes/      core notes
+incidents/  incident notes
+
 ```
 
 ## Learning principles
