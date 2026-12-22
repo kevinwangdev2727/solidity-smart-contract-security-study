@@ -11,6 +11,33 @@ I started with only play-to-earn gaming and token trading experience. This repos
 - analyze real chain-hacking incidents on my own
 - research AI-assisted methodology for finding smart contract vulnerabilities
 
+## How I am learning
+
+### Starting point and goal
+
+I (Kevin) started with only play-to-earn gaming and token trading experience, and no blockchain development knowledge. I realized I was relying entirely on AI judgment, so I decided to study in order to be able to judge for myself.
+
+My goal is to read simple smart contracts on GitHub, judge whether AI-found vulnerabilities are real and what AI missed, analyze real chain-hacking incidents, and research AI-assisted vulnerability-finding methodology. Responsible disclosure only.
+
+### Main material
+
+My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course"](https://www.youtube.com/watch?v=-1GB6m39-rM) (38:10:24). I cover the whole video in segments, about 3 hours of video per day, with no skipping chapters, even though parts are dated. Dated tool, UI, and network parts are patched in place from current sources and recorded in my notes.
+
+### Method
+
+- Video first, then recall checks from memory.
+- Follow-up why/how questions to test and deepen understanding.
+- Hands-on coding in Remix myself once code and tools begin.
+- Deploy to testnets (Sepolia and ZKsync Era Testnet).
+- Core notes per study day with only concepts actually learned, plus failures actually experienced and their fixes.
+- Code and notes committed to this repository in English.
+
+### How I use AI (Muse)
+
+Muse is my study partner and tutor. Muse explains concepts technically as they appear, asks recall and angle-changing questions, checks current documentation and live chain state when the video is dated, inspects Remix code and on-chain traces when I am stuck, corrects its own wrong diagnoses openly when my evidence disproves them, organizes GitHub notes and commits at my request, and prepares social posts.
+
+I type, run, and deploy the code myself and make the final decisions. AI answers are verified against source code, traces, and live network state, not trusted blindly. Displayed UI status is not underlying state; unknown or unverified is not safe.
+
 ## Study method
 
 - Video first, then recall checks from memory
