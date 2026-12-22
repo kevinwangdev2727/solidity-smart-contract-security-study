@@ -1,27 +1,26 @@
-# Solidity & Smart Contract Security Study
+# Solidity & Smart Contract Study
 
-A personal study repository for learning blockchain, Solidity, and smart contract security from the ground up.
+A personal study repository for learning blockchain, Solidity, and smart contracts from the ground up.
 
 ## Why this repository exists
 
 I started with only play-to-earn gaming and token trading experience. This repository tracks my progress toward being able to:
 
 - read relatively simple smart contract code on GitHub and understand it
-- judge for myself why an AI-found vulnerability is actually vulnerable, and what might have been missed
-- analyze real chain-hacking incidents on my own
-- research AI-assisted methodology for finding smart contract vulnerabilities
+- write, compile, and deploy smart contracts myself
+- explain how the contracts I study work, in my own words
 
 ## How I am learning
 
 ### Starting point and goal
 
-I (Kevin) started with only play-to-earn gaming and token trading experience, and no blockchain development knowledge. I realized I was relying entirely on AI judgment, so I decided to study in order to be able to judge for myself.
+I (Kevin) started with only play-to-earn gaming and token trading experience, and no blockchain development knowledge. I decided to study so I can understand these systems for myself instead of relying on other people's explanations.
 
-My goal is to read simple smart contracts on GitHub, judge whether AI-found vulnerabilities are real and what AI missed, analyze real chain-hacking incidents, and research AI-assisted vulnerability-finding methodology. Responsible disclosure only.
+My goal is to learn blockchain, Solidity, and smart contracts from zero: to read contract code and understand it, and to write and deploy contracts myself.
 
 ### Main material
 
-My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course"](https://www.youtube.com/watch?v=-1GB6m39-rM) (38:10:24). I cover the whole video in segments, about 3 hours of video per day, with no skipping chapters, even though parts are dated. Dated tool, UI, and network parts are patched in place from current sources and recorded in my notes.
+My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart Contract Development | Full 2024 Cyfrin Updraft Course"](https://www.youtube.com/watch?v=1GD6m39-rM). I cover the whole video in segments, about 3 hours of video per day, with no skipping chapters, even though parts are dated. Dated tool, UI, and network parts are patched in place from current sources and recorded in my notes.
 
 ### Method
 
@@ -30,13 +29,22 @@ My main material is the Cyfrin Updraft full course video ["Learn Solidity Smart 
 - Hands-on coding in Remix myself once code and tools begin.
 - Deploy to testnets (Sepolia and ZKsync Era Testnet).
 - Core notes per study day with only concepts actually learned, plus failures actually experienced and their fixes.
-- Code and notes committed to this repository in English.
 
 ### How I use AI (Muse)
 
-Muse is my study partner and tutor. Muse explains concepts technically as they appear, asks recall and angle-changing questions, checks current documentation and live chain state when the video is dated, inspects Remix code and on-chain traces when I am stuck, corrects its own wrong diagnoses openly when my evidence disproves them, organizes GitHub notes and commits at my request, and prepares social posts.
+Muse is my study partner and tutor. It explains concepts technically as they appear and asks recall and angle-changing questions to test whether I actually understand them.
 
-I type, run, and deploy the code myself and make the final decisions. AI answers are verified against source code, traces, and live network state, not trusted blindly. Displayed UI status is not underlying state; unknown or unverified is not safe.
+The course video was made in an earlier era of AI. Its Section 5, "AI Prompting," teaches writing prompts to get code snippets and answers out of a chatbot: you describe your problem in text, the chatbot guesses at an answer from that description, and you carry the answer back to your code and check whether it fits. That way of working is now outdated.
+
+Today AI agents exist, and that changes how I can study. An agent does not have to guess from my description of a problem. It can open my actual Remix workspace and read the code I really wrote, check live chain state and transaction traces, work out why a call reverted, edit code with explanatory comments, compile it, organize my notes and commit them to GitHub, and check current documentation when the video's UI or networks are dated.
+
+This makes learning much easier in a few concrete ways:
+
+- Stuck points that would once have taken hours of searching — a dead testnet feed, an empty address where a contract was expected, a quirk of how an interpreter behaves — can be diagnosed quickly from real evidence: my code, the trace, and the live state of the chain.
+- The dated parts of the course get patched in place. When a network, tool, or UI in the video no longer matches reality, the agent checks current documentation and live state so I learn the current way of doing the same thing instead of getting stuck on something obsolete.
+- Notes and commits get organized without manual busywork, so my study time goes into understanding and coding rather than filing.
+
+The boundaries stay the same, though. I write, run, and deploy the code myself and make the final decisions. AI output is verified against the code, transaction traces, and live network state, not trusted blindly. The agent can be wrong, and when it is, I correct it with evidence — for example, today the agent misread a bytecode pattern as a price feed address, and my own code disproved that reading. The learning goal is my own judgment, not dependence on the agent.
 
 ## Study method
 
@@ -45,7 +53,7 @@ I type, run, and deploy the code myself and make the final decisions. AI answers
 - Switch to hands-on coding as soon as the subject turns to code and tools
 - Keep core notes per study day: what each concept is, and what it is not
 
-Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Course](https://www.youtube.com/watch?v=-1GB6m39-rM)
+Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Course](https://www.youtube.com/watch?v=1GD6m39-rM)
 
 ## Roadmap
 
@@ -66,33 +74,23 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 - [ ] Section 15 | Account Abstraction
 - [ ] Section 16 | Smart Contract Security
 - [ ] Section 17 | Smart Contract Auditing
+- [ ] Section 18 | Smart Contract Testing
+- [ ] Section 19 | DeFi
+- [ ] Section 20 | Governance
+- [ ] Section 21 | Cross-Chain
+- [ ] Section 22 | ...
 
 ## Repository structure
 
 ```text
-.
-├── notes/        # Core notes per study day
-├── contracts/    # Solidity contracts written while studying
-├── test/         # Tests for the contracts above
-└── incidents/    # Analyses of real hacking incidents
+notes/      daily study notes, one file per day
+contracts/  Solidity code written during the course
+scripts/    deployment and interaction scripts
 ```
 
-## How I judge a vulnerability candidate
+## Learning principles
 
-For every candidate, I ask:
-
-1. Who can call it?
-2. What on-chain state is required?
-3. Where does the money come from, and how does it reach the attacker?
-4. What invariant is broken?
-5. Can existing defenses be bypassed?
-6. Is there net profit after gas, fees, and repayment, proven by a fork PoC?
-
-If any answer is missing, it is still a hypothesis, not a confirmed vulnerability.
-
-## Principles
-
-- Responsible disclosure only. No mainnet exploitation.
-- Proof by local or fork reproduction, never by attacking live contracts.
-- A displayed status is not the underlying state. Verify the ledger, not the label.
-- Unknown is not safe. Unverified is not safe.
+- Verify before trusting: a claim is only as good as the code, trace, or live state behind it.
+- Distinguish what I verified myself from what I was told.
+- Unknown or unverified is not the same as fine — check it.
+- Record failures and their fixes, not just successes.
