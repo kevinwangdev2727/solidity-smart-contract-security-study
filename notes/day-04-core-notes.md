@@ -12,7 +12,6 @@ Cyfrin Section 4: Fund Me.
 - **transfer / send / call:** `transfer` forwards 2300 gas and reverts automatically on failure. `send` forwards 2300 gas and returns `false` on failure. `call` forwards chosen or all gas and returns `false` on failure. `send` and `call` therefore require checking the return value and reverting manually. On failure, the ETH does not leave, but earlier state changes are not rolled back unless the transaction reverts.
 - **receive() vs fallback():** `receive()` handles ETH sent with no data. `fallback()` handles calls to unknown functions or ETH sent with data. FundMe routes plain sends into `fund()` through `receive()`/`fallback()`, so a plain MetaMask send deposits and is recorded via `receive()` -> `fund()`.
 - **Reentrancy:** A `call` to a recipient contract runs its `receive()`/`fallback()` before the caller finishes. If balances are zeroed only after the call, an attacker can re-enter `withdraw()` repeatedly. The fix is checks-effects-interactions: update state first and transfer last. FundMe zeroes the funders before the call.
-- **Unbounded funders array:** The `funders` array grows without bound, so the withdraw loop costs more gas over time and can eventually cause a denial of service. The `cheaperWithdraw` idea caches the array length to save gas.
 - **Verification polling timeouts:** Etherscan/Routescan verification polling timeout warnings do not mean deployment or verification failed. Check the Contract Verification plugin's Receipts for an Exact Match, and do not redeploy.
 
 ## Failures I actually hit and fixes
@@ -30,4 +29,4 @@ Cyfrin Section 4: Fund Me.
 - If `onlyOwner` is missing on `withdraw()`, anyone can drain the contract. The constructor's `msg.sender` decides who the owner is.
 - An unchecked `send`/`call` return value causes a state/money mismatch.
 - Oracle manipulation and stale prices are risks, and using a mock feed in production would let anyone set the price.
-- Reentrancy depends on ordering: state changes before external calls. An unbounded loop over funders is a denial-of-service risk.
+- Reentrancy depends on ordering: state changes before external calls.
