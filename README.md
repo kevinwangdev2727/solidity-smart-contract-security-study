@@ -82,14 +82,15 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 
 ## Repository structure
 
-Local Foundry in WSL Ubuntu with Anvil (Ganache sunset, not used). Run forge build and forge test.
+Remix work is archived under `remix/`; the active Foundry project is in `foundry/`. Local Foundry runs in WSL Ubuntu with Anvil (not Ganache). Run forge commands inside `foundry/` (for example `forge build` and `forge test`).
 
 ```text
-src/        contracts
-test/       tests
-script/     deploy scripts
-notes/      core notes
-incidents/  incident notes
+remix/contracts/  Remix contracts (archive)
+remix/notes/      Remix core notes (archive)
+foundry/src/      Foundry contracts
+foundry/test/     Foundry tests
+foundry/script/   Foundry deploy scripts
+incidents/        incident notes
 
 ```
 
