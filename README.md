@@ -62,8 +62,8 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 - [x] Section 3 | Storage Factory
 - [x] Section 4 | Fund Me
 - [ ] Section 5 | AI Prompting
-- [ ] Section 6 | Foundry Simple Storage
-- [ ] Section 7 | Foundry Fund Me
+- [x] Section 6 | Foundry Simple Storage
+- [x] Section 7 | Foundry Fund Me
 - [ ] Section 8 | HTML Fund Me
 - [ ] Section 9 | Foundry Smart Contract Lottery
 - [ ] Section 10 | ERC20s
