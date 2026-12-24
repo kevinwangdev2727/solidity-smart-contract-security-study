@@ -154,3 +154,20 @@ starts from a fresh deployment.
 - Push hygiene: `.env`, `broadcast/`, `cache/`, `out/`, `zkout/` never go to
   GitHub. Verification scratch files (flattened source, standard JSON) are
   not part of the project.
+
+## Makefile and interaction scripts (end of Section 7)
+
+- A Makefile turns long forge commands into short targets (`make deploy`,
+  `make fund`, `make withdraw`, `make test`). `-include .env` loads
+  environment variables without committing them.
+- Interaction scripts (`script/Interactions.s.sol`) call an already deployed
+  contract from Solidity instead of cast: `FundFundMe` funds it,
+  `WithdrawFundMe` withdraws as owner.
+- `DevOpsTools.get_most_recent_deployment("FundMe", block.chainid)` reads the
+  `broadcast/` records to find the latest deployment address, so scripts do
+  not hardcode addresses. This needs `ffi = true` and read permission for
+  `./broadcast` in foundry.toml.
+- The integration test (`test/integration/InteractionsTest.t.sol`) runs the
+  whole user flow in one test: deploy, fund through the interaction script,
+  withdraw through the interaction script, balance ends at 0. Unit tests check
+  one function; integration checks the connected parts together.

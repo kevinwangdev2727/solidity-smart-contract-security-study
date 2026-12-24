@@ -89,6 +89,8 @@ src/              Foundry contracts
 notes/            Core notes
 test/             Foundry tests
 script/           Foundry deploy scripts
+Makefile          Short forge commands
+frontend/         HTML Fund Me front end (Section 8, next)
 archive/remix/    Remix contracts (archive)
 incidents/        incident notes
 

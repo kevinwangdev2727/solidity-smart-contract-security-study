@@ -6,3 +6,5 @@ out = "out"
 libs = ["lib"]
 remappings = ["@chainlink/contracts/=lib/chainlink-brownie-contracts/contracts/"]
 evm_version = "cancun"
+ffi = true
+fs_permissions = [{ access = "read", path = "./broadcast" }]
