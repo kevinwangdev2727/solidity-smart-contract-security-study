@@ -64,7 +64,7 @@ Main course: [Learn Solidity Smart Contract Development | Full Cyfrin Updraft Co
 - [ ] Section 5 | AI Prompting
 - [x] Section 6 | Foundry Simple Storage
 - [x] Section 7 | Foundry Fund Me
-- [ ] Section 8 | HTML Fund Me
+- [x] Section 8 | HTML Fund Me
 - [ ] Section 9 | Foundry Smart Contract Lottery
 - [ ] Section 10 | ERC20s
 - [ ] Section 11 | NFTs
