@@ -171,3 +171,4 @@ starts from a fresh deployment.
   whole user flow in one test: deploy, fund through the interaction script,
   withdraw through the interaction script, balance ends at 0. Unit tests check
   one function; integration checks the connected parts together.
+- The import-only Chainlink mock reports version 0, while the real Sepolia feed reports 4, so the getVersion test needed toggling. Replaced it with the full MockV3Aggregator code in test/mock/ (as in the course), where version = 4 matches the real feed. Local and fork tests now assert the same value.
